@@ -41,3 +41,26 @@ Use typed operations, explicit state ownership, bounded queues and replaceable I
 
 Layout: `src/` domain/adapters, `tests/` fixtures, `formal/` models, `bench/` workloads, `docs/` evidence. See [spec](https://github.com/atto-lang/atto-spec) and [POC conformance](https://github.com/atto-poc/atto-poc-conformance).
 <!-- /atto-poc-roadmap-v1 -->
+
+<!-- atto-poc-implementation-v2 -->
+## Detailed implementation design (proposed)
+
+**Components:** Event journal, keyed aggregates, materialized view store, subscriber actor. Use explicit owners and bounded typed messages.
+
+### Algorithm and implementation order
+Use event IDs and fixed windows; apply signed deltas for corrections, maintain versioned views and publish after coherent updates; rebuild from journal.
+
+### Executable acceptance workload
+Feed sales events with late arrival and corrections; compare each view against batch grouping; restart and verify checkpoint.
+
+### Formal obligations
+Aggregate equivalence to batch oracle, idempotence and version coherence. Record model scope, assumptions and counterexamples; model-only evidence is not guest evidence.
+
+### Performance experiment
+View lag, updates/sec, memory per group. Pin workload and source/compiler SHAs; record actual runner, allocation and peak memory.
+
+### Delivery gates
+1. Deterministic Atto fixture and independent oracle with negative cases.
+2. Real guest integration, bounded-resource and interruption tests.
+3. Formal checks and applicable backend parity; AOT and zero-guest-GC require measured evidence. Zero-step CI is NOT_EXECUTED.
+<!-- /atto-poc-implementation-v2 -->
